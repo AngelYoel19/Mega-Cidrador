@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Mega Cifrador</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <center>
+        <!-- Introduccion -->
+        <div id="Indroducción">
+            <h1>Mega Cifrador</h1>
+            <h4>
+                Este es un Cifrador que te cifra un texto en varios tipos: 
+                César, Vigenere, Morse, Numeral, Atbash y Binario.
+            </h4>
+            <hr>
+        </div>
+
+        <!-- div del contenedor de columnas -->
+        <div class="Contenedor">
+
+            <!--Frase principañ-->
+            <div class="columna">
+                <h3 class="title">Frase Principal:</h3>
+                <input type="text" id="1Frase" placeholder="Coloca lo que quieras cifrar">
+                <button class="submit" id="BotonCifrar">------Cifrar------</button>
+            </div>
+
+            <!--Codificacion Cesar-->
+            <div class="columna">
+                <h3 class="title">Cifrado César</h3>
+                <input type="text" id="Cesar" readonly placeholder="Texto cifrado">
+                <input type="number" id="Shifts" min="1" max="28" placeholder="Shifts:">
+                <button class="copiar" onclick="copiarTexto('Cesar')">📋 Copiar</button>
+                <br><br>
+                <h5>Desplaza cada letra un número (shifts) fijo de posiciones en el alfabeto.</h5>
+            </div>
+
+            <!--Codificacion Vigerene-->
+            <div class="columna">
+                <h3 class="title">Cifrado Vigenere</h3>
+                <input type="text" id="ClaveVigenere" placeholder="Escribe tu clave">
+                <input type="text" id="Vigenere" readonly placeholder="Texto cifrado">
+                <button class="copiar" onclick="copiarTexto('Vigenere')">📋 Copiar</button>
+                <br><br>
+                <h5>Desplaza según clave repetida segun esta <a class="url" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Vigen%C3%A8re_square_shading.svg/440px-Vigen%C3%A8re_square_shading.svg.png">tabla</a> clave: Limon Palabra: Aji = LRU</h5>
+            </div>
+
+            <!--Codificacion Numeral-->
+            <div class="columna">
+                <h3 class="title">Cifrado Numeral</h3>
+                <input type="text" id="Numeral" readonly placeholder="Texto cifrado">
+                <button class="copiar" onclick="copiarTexto('Numeral')">📋 Copiar</button>
+                <br><br>
+                <h5>Cada letra tiene su numero A=1 B=2 C=3 ... J=10 K=11 ... Y=27 Z=28</h5>
+            </div>
+
+            <!--Codificacion atbash-->
+            <div class="columna">
+                <h3 class="title">Cifrado Atbash</h3>
+                <input type="text" id="Atbash" readonly placeholder="Texto cifrado">
+                <button class="copiar" onclick="copiarTexto('Atbash')">📋 Copiar</button>
+                <br><br>
+                <h5>Este invierte todo el abecedario la primera con la ultima la penultima con la segunda a=z b=y c=x ...</h5>
+            </div>
+
+            <!--Codificacion morse-->
+            <div class="columna">
+                <h3 class="title">Cifrado Morse</h3>
+                <input type="text" id="Morse" readonly placeholder="Texto cifrado">
+                <button class="copiar" onclick="copiarTexto('Morse')">📋 Copiar</button>
+                <br><br>
+                <h5>Se cambian las letras por convinaciones de puntos (.) y rayas (-)a=.- <a class="url" href="https://www.cientifiko.com/wp-content/uploads/2021/06/Alfabeto-Morse-4-1024x651.jpg">(abc-morse)</a></h5>
+            </div>
+            
+            <!--Codificacion binario-->
+            <div class="columna">
+                <h3 class="title">Cifrado Binario</h3>
+                <input type="text" id="binario" readonly placeholder="Texto cifrado">
+                <button class="copiar" onclick="copiarTexto('binario')">📋 Copiar</button>
+                <br><br>
+                <h5>Es un combinación de 0 y 1 en 8 espacios segun <a class="url" href="https://d1v9pyzt136u2g.cloudfront.net/blog/wp-content/uploads/2021/12/17110601/Ascii_table-1.png">ASCII</a></h5>
+            </div>
+        </div>
+    </center>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
